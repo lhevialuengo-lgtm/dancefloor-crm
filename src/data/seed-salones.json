@@ -1,0 +1,1096 @@
+[
+  {
+    "nombre": "Minería Precolombina (completo)",
+    "hotel": "HAC",
+    "ubicacion": "Piso 5 (2,5m)",
+    "m2": 510,
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 400
+      },
+      {
+        "montaje": "Escuela",
+        "capacidad": 250
+      },
+      {
+        "montaje": "Mesas Redondas",
+        "capacidad": 250
+      }
+    ],
+    "precioMediaJornada": 1100000,
+    "precioJornadaCompleta": 1785000,
+    "estado": "Activo",
+    "notas": "Construido 2018. Divisible en 5 salones"
+  },
+  {
+    "nombre": "Minería 1",
+    "hotel": "HAC",
+    "ubicacion": "Piso 5",
+    "m2": 58,
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 50
+      },
+      {
+        "montaje": "Escuela",
+        "capacidad": 30
+      },
+      {
+        "montaje": "Mesas Redondas",
+        "capacidad": 32
+      },
+      {
+        "montaje": "Directorio",
+        "capacidad": 12
+      },
+      {
+        "montaje": "En U",
+        "capacidad": 18
+      }
+    ],
+    "precioMediaJornada": 185000,
+    "precioJornadaCompleta": 306500,
+    "estado": "Activo"
+  },
+  {
+    "nombre": "Minería 2",
+    "hotel": "HAC",
+    "ubicacion": "Piso 5",
+    "m2": 81,
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 60
+      },
+      {
+        "montaje": "Escuela",
+        "capacidad": 40
+      },
+      {
+        "montaje": "Mesas Redondas",
+        "capacidad": 40
+      },
+      {
+        "montaje": "Directorio",
+        "capacidad": 18
+      },
+      {
+        "montaje": "En U",
+        "capacidad": 22
+      }
+    ],
+    "precioMediaJornada": 206000,
+    "precioJornadaCompleta": 342500,
+    "estado": "Activo"
+  },
+  {
+    "nombre": "Minería 3",
+    "hotel": "HAC",
+    "ubicacion": "Piso 5",
+    "m2": 86,
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 70
+      },
+      {
+        "montaje": "Escuela",
+        "capacidad": 50
+      },
+      {
+        "montaje": "Mesas Redondas",
+        "capacidad": 50
+      },
+      {
+        "montaje": "Directorio",
+        "capacidad": 18
+      },
+      {
+        "montaje": "En U",
+        "capacidad": 25
+      }
+    ],
+    "precioMediaJornada": 206000,
+    "precioJornadaCompleta": 342500,
+    "estado": "Activo"
+  },
+  {
+    "nombre": "Minería 4",
+    "hotel": "HAC",
+    "ubicacion": "Piso 5",
+    "m2": 91,
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 70
+      },
+      {
+        "montaje": "Escuela",
+        "capacidad": 50
+      },
+      {
+        "montaje": "Mesas Redondas",
+        "capacidad": 50
+      },
+      {
+        "montaje": "Directorio",
+        "capacidad": 20
+      },
+      {
+        "montaje": "En U",
+        "capacidad": 25
+      }
+    ],
+    "precioMediaJornada": 206000,
+    "precioJornadaCompleta": 342500,
+    "estado": "Activo"
+  },
+  {
+    "nombre": "Minería 5",
+    "hotel": "HAC",
+    "ubicacion": "Piso 5",
+    "m2": 185,
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 120
+      },
+      {
+        "montaje": "Escuela",
+        "capacidad": 80
+      },
+      {
+        "montaje": "Mesas Redondas",
+        "capacidad": 100
+      },
+      {
+        "montaje": "Directorio",
+        "capacidad": 35
+      },
+      {
+        "montaje": "En U",
+        "capacidad": 36
+      }
+    ],
+    "precioMediaJornada": 320000,
+    "precioJornadaCompleta": 530000,
+    "estado": "Activo"
+  },
+  {
+    "nombre": "Minería 1+2",
+    "hotel": "HAC",
+    "ubicacion": "Piso 5",
+    "m2": 138,
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 110
+      },
+      {
+        "montaje": "Escuela",
+        "capacidad": 70
+      },
+      {
+        "montaje": "Mesas Redondas",
+        "capacidad": 70
+      },
+      {
+        "montaje": "Directorio",
+        "capacidad": 30
+      },
+      {
+        "montaje": "En U",
+        "capacidad": 40
+      }
+    ],
+    "precioMediaJornada": 390000,
+    "precioJornadaCompleta": 649000,
+    "estado": "Activo",
+    "notas": "Combinación"
+  },
+  {
+    "nombre": "Minería 1+2+3",
+    "hotel": "HAC",
+    "ubicacion": "Piso 5",
+    "m2": 224,
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 180
+      },
+      {
+        "montaje": "Escuela",
+        "capacidad": 120
+      },
+      {
+        "montaje": "Mesas Redondas",
+        "capacidad": 120
+      },
+      {
+        "montaje": "Directorio",
+        "capacidad": 48
+      },
+      {
+        "montaje": "En U",
+        "capacidad": 65
+      }
+    ],
+    "precioMediaJornada": 595000,
+    "precioJornadaCompleta": 992000,
+    "estado": "Activo",
+    "notas": "Combinación"
+  },
+  {
+    "nombre": "Minería 1+2+3+4",
+    "hotel": "HAC",
+    "ubicacion": "Piso 5",
+    "m2": 315,
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 250
+      },
+      {
+        "montaje": "Escuela",
+        "capacidad": 170
+      },
+      {
+        "montaje": "Mesas Redondas",
+        "capacidad": 170
+      },
+      {
+        "montaje": "Directorio",
+        "capacidad": 68
+      },
+      {
+        "montaje": "En U",
+        "capacidad": 90
+      }
+    ],
+    "precioMediaJornada": 800000,
+    "precioJornadaCompleta": 1335000,
+    "estado": "Activo",
+    "notas": "Combinación"
+  },
+  {
+    "nombre": "Joyas de Los Andes (completo)",
+    "hotel": "HAC",
+    "ubicacion": "Piso 6 (4,8m)",
+    "m2": 498,
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 400
+      },
+      {
+        "montaje": "Escuela",
+        "capacidad": 250
+      },
+      {
+        "montaje": "Mesas Redondas",
+        "capacidad": 300
+      }
+    ],
+    "precioMediaJornada": 1200000,
+    "precioJornadaCompleta": 1850000,
+    "estado": "Activo",
+    "notas": "Construido 2018. Altura 4,8m. Divisible en 5"
+  },
+  {
+    "nombre": "Joyas 1",
+    "hotel": "HAC",
+    "ubicacion": "Piso 6",
+    "m2": 60,
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 60
+      },
+      {
+        "montaje": "Escuela",
+        "capacidad": 30
+      },
+      {
+        "montaje": "Mesas Redondas",
+        "capacidad": 40
+      },
+      {
+        "montaje": "Directorio",
+        "capacidad": 15
+      },
+      {
+        "montaje": "En U",
+        "capacidad": 18
+      }
+    ],
+    "precioMediaJornada": 205000,
+    "precioJornadaCompleta": 334200,
+    "estado": "Activo"
+  },
+  {
+    "nombre": "Joyas 2",
+    "hotel": "HAC",
+    "ubicacion": "Piso 6",
+    "m2": 83,
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 70
+      },
+      {
+        "montaje": "Escuela",
+        "capacidad": 35
+      },
+      {
+        "montaje": "Mesas Redondas",
+        "capacidad": 40
+      },
+      {
+        "montaje": "Directorio",
+        "capacidad": 18
+      },
+      {
+        "montaje": "En U",
+        "capacidad": 20
+      }
+    ],
+    "precioMediaJornada": 225000,
+    "precioJornadaCompleta": 373800,
+    "estado": "Activo"
+  },
+  {
+    "nombre": "Joyas 3",
+    "hotel": "HAC",
+    "ubicacion": "Piso 6",
+    "m2": 89,
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 75
+      },
+      {
+        "montaje": "Escuela",
+        "capacidad": 45
+      },
+      {
+        "montaje": "Mesas Redondas",
+        "capacidad": 50
+      },
+      {
+        "montaje": "Directorio",
+        "capacidad": 20
+      },
+      {
+        "montaje": "En U",
+        "capacidad": 24
+      }
+    ],
+    "precioMediaJornada": 225000,
+    "precioJornadaCompleta": 373800,
+    "estado": "Activo"
+  },
+  {
+    "nombre": "Joyas 4",
+    "hotel": "HAC",
+    "ubicacion": "Piso 6",
+    "m2": 95,
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 75
+      },
+      {
+        "montaje": "Escuela",
+        "capacidad": 50
+      },
+      {
+        "montaje": "Mesas Redondas",
+        "capacidad": 50
+      },
+      {
+        "montaje": "Directorio",
+        "capacidad": 22
+      },
+      {
+        "montaje": "En U",
+        "capacidad": 26
+      }
+    ],
+    "precioMediaJornada": 225000,
+    "precioJornadaCompleta": 373800,
+    "estado": "Activo"
+  },
+  {
+    "nombre": "Joyas 5",
+    "hotel": "HAC",
+    "ubicacion": "Piso 6",
+    "m2": 155,
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 80
+      },
+      {
+        "montaje": "Escuela",
+        "capacidad": 55
+      },
+      {
+        "montaje": "Mesas Redondas",
+        "capacidad": 60
+      },
+      {
+        "montaje": "Directorio",
+        "capacidad": 28
+      },
+      {
+        "montaje": "En U",
+        "capacidad": 32
+      }
+    ],
+    "precioMediaJornada": 330000,
+    "precioJornadaCompleta": 542500,
+    "estado": "Activo"
+  },
+  {
+    "nombre": "Joyas 1+2",
+    "hotel": "HAC",
+    "ubicacion": "Piso 6",
+    "m2": 143,
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 130
+      },
+      {
+        "montaje": "Escuela",
+        "capacidad": 65
+      },
+      {
+        "montaje": "Mesas Redondas",
+        "capacidad": 80
+      },
+      {
+        "montaje": "Directorio",
+        "capacidad": 33
+      },
+      {
+        "montaje": "En U",
+        "capacidad": 38
+      }
+    ],
+    "precioMediaJornada": 425000,
+    "precioJornadaCompleta": 708000,
+    "estado": "Activo",
+    "notas": "Combinación"
+  },
+  {
+    "nombre": "Joyas 1+2+3",
+    "hotel": "HAC",
+    "ubicacion": "Piso 6",
+    "m2": 232,
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 205
+      },
+      {
+        "montaje": "Escuela",
+        "capacidad": 110
+      },
+      {
+        "montaje": "Mesas Redondas",
+        "capacidad": 130
+      },
+      {
+        "montaje": "Directorio",
+        "capacidad": 53
+      },
+      {
+        "montaje": "En U",
+        "capacidad": 62
+      }
+    ],
+    "precioMediaJornada": 650000,
+    "precioJornadaCompleta": 1081800,
+    "estado": "Activo",
+    "notas": "Combinación"
+  },
+  {
+    "nombre": "Joyas 1+2+3+4",
+    "hotel": "HAC",
+    "ubicacion": "Piso 6",
+    "m2": 327,
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 280
+      },
+      {
+        "montaje": "Escuela",
+        "capacidad": 160
+      },
+      {
+        "montaje": "Mesas Redondas",
+        "capacidad": 180
+      },
+      {
+        "montaje": "Directorio",
+        "capacidad": 75
+      },
+      {
+        "montaje": "En U",
+        "capacidad": 88
+      }
+    ],
+    "precioMediaJornada": 970000,
+    "precioJornadaCompleta": 1618000,
+    "estado": "Activo",
+    "notas": "Combinación"
+  },
+  {
+    "nombre": "Foyer piso 6",
+    "hotel": "HAC",
+    "ubicacion": "Piso 6",
+    "m2": "-",
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 80
+      }
+    ],
+    "precioMediaJornada": "-",
+    "precioJornadaCompleta": "-",
+    "estado": "Activo",
+    "notas": "Cóctel de apoyo. Sin costo adicional"
+  },
+  {
+    "nombre": "Gran Mapuche",
+    "hotel": "HAC",
+    "ubicacion": "Piso 13 (2,5m)",
+    "m2": 319,
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 250
+      },
+      {
+        "montaje": "Escuela",
+        "capacidad": 130
+      },
+      {
+        "montaje": "Mesas Redondas",
+        "capacidad": 150
+      }
+    ],
+    "precioMediaJornada": 395000,
+    "precioJornadaCompleta": 560000,
+    "estado": "Activo",
+    "notas": "Pre-2015. Piso renovado fines 2025"
+  },
+  {
+    "nombre": "Mapuche I",
+    "hotel": "HAC",
+    "ubicacion": "Piso 13",
+    "m2": 127,
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 100
+      },
+      {
+        "montaje": "Escuela",
+        "capacidad": 50
+      },
+      {
+        "montaje": "Mesas Redondas",
+        "capacidad": 50
+      }
+    ],
+    "precioMediaJornada": 290000,
+    "precioJornadaCompleta": 420000,
+    "estado": "Activo",
+    "notas": "Divisible (parte de Gran Mapuche)"
+  },
+  {
+    "nombre": "Mapuche II",
+    "hotel": "HAC",
+    "ubicacion": "Piso 13",
+    "m2": 78,
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 40
+      },
+      {
+        "montaje": "Escuela",
+        "capacidad": 30
+      },
+      {
+        "montaje": "Mesas Redondas",
+        "capacidad": 40
+      }
+    ],
+    "precioMediaJornada": 180000,
+    "precioJornadaCompleta": 250000,
+    "estado": "Activo",
+    "notas": "Divisible"
+  },
+  {
+    "nombre": "Mapuche III",
+    "hotel": "HAC",
+    "ubicacion": "Piso 13",
+    "m2": 114,
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 100
+      },
+      {
+        "montaje": "Escuela",
+        "capacidad": 50
+      },
+      {
+        "montaje": "Mesas Redondas",
+        "capacidad": 50
+      }
+    ],
+    "precioMediaJornada": 290000,
+    "precioJornadaCompleta": 420000,
+    "estado": "Activo",
+    "notas": "Divisible"
+  },
+  {
+    "nombre": "Del Inca",
+    "hotel": "HAC",
+    "ubicacion": "Piso 13",
+    "m2": 199,
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 150
+      },
+      {
+        "montaje": "Escuela",
+        "capacidad": 80
+      },
+      {
+        "montaje": "Mesas Redondas",
+        "capacidad": 100
+      }
+    ],
+    "precioMediaJornada": 316780,
+    "precioJornadaCompleta": 452540,
+    "estado": "Activo",
+    "notas": "Divisible en Del Inca I + II"
+  },
+  {
+    "nombre": "Del Inca I",
+    "hotel": "HAC",
+    "ubicacion": "Piso 13",
+    "m2": 120,
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 100
+      },
+      {
+        "montaje": "Escuela",
+        "capacidad": 50
+      },
+      {
+        "montaje": "Mesas Redondas",
+        "capacidad": 50
+      },
+      {
+        "montaje": "Directorio",
+        "capacidad": 30
+      },
+      {
+        "montaje": "En U",
+        "capacidad": 36
+      }
+    ],
+    "precioMediaJornada": 290000,
+    "precioJornadaCompleta": 420000,
+    "estado": "Activo"
+  },
+  {
+    "nombre": "Del Inca II",
+    "hotel": "HAC",
+    "ubicacion": "Piso 13",
+    "m2": 78,
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 40
+      },
+      {
+        "montaje": "Escuela",
+        "capacidad": 30
+      },
+      {
+        "montaje": "Mesas Redondas",
+        "capacidad": 40
+      },
+      {
+        "montaje": "Directorio",
+        "capacidad": 16
+      },
+      {
+        "montaje": "En U",
+        "capacidad": 20
+      }
+    ],
+    "precioMediaJornada": 180000,
+    "precioJornadaCompleta": 250000,
+    "estado": "Activo"
+  },
+  {
+    "nombre": "Rapa Nui",
+    "hotel": "HAC",
+    "ubicacion": "Piso 13",
+    "m2": 78,
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 50
+      },
+      {
+        "montaje": "Escuela",
+        "capacidad": 35
+      },
+      {
+        "montaje": "Mesas Redondas",
+        "capacidad": 40
+      },
+      {
+        "montaje": "Directorio",
+        "capacidad": 18
+      },
+      {
+        "montaje": "En U",
+        "capacidad": 22
+      }
+    ],
+    "precioMediaJornada": 180000,
+    "precioJornadaCompleta": 280000,
+    "estado": "Activo",
+    "notas": "Independiente"
+  },
+  {
+    "nombre": "Aymara",
+    "hotel": "HAC",
+    "ubicacion": "Piso 13",
+    "m2": 53,
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 30
+      },
+      {
+        "montaje": "Escuela",
+        "capacidad": 30
+      },
+      {
+        "montaje": "Mesas Redondas",
+        "capacidad": 40
+      },
+      {
+        "montaje": "Directorio",
+        "capacidad": 16
+      },
+      {
+        "montaje": "En U",
+        "capacidad": 20
+      }
+    ],
+    "precioMediaJornada": 180000,
+    "precioJornadaCompleta": 250000,
+    "estado": "Activo",
+    "notas": "Independiente"
+  },
+  {
+    "nombre": "Diaguita",
+    "hotel": "HAC",
+    "ubicacion": "Piso 13",
+    "m2": 81,
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 60
+      },
+      {
+        "montaje": "Escuela",
+        "capacidad": 40
+      },
+      {
+        "montaje": "Mesas Redondas",
+        "capacidad": 50
+      },
+      {
+        "montaje": "Directorio",
+        "capacidad": 20
+      },
+      {
+        "montaje": "En U",
+        "capacidad": 24
+      }
+    ],
+    "precioMediaJornada": 180000,
+    "precioJornadaCompleta": 280000,
+    "estado": "Activo",
+    "notas": "Independiente"
+  },
+  {
+    "nombre": "Espacio Cata de Vinos",
+    "hotel": "HAC",
+    "ubicacion": "Piso 3",
+    "m2": "-",
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 40
+      }
+    ],
+    "precioMediaJornada": "-",
+    "precioJornadaCompleta": "-",
+    "estado": "Activo",
+    "notas": "Conecta con pisos 5/6. Actividad complementaria"
+  },
+  {
+    "nombre": "Salón Museo",
+    "hotel": "HSCP",
+    "ubicacion": "HSCP",
+    "m2": 360,
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 500
+      },
+      {
+        "montaje": "Escuela",
+        "capacidad": 190
+      },
+      {
+        "montaje": "Mesas Redondas",
+        "capacidad": 200
+      },
+      {
+        "montaje": "En U",
+        "capacidad": 70
+      }
+    ],
+    "precioRack": 1400000,
+    "estado": "Activo",
+    "notas": "Salón principal, espacio único indivisible"
+  },
+  {
+    "nombre": "Colchagua",
+    "hotel": "HSCP",
+    "ubicacion": "HSCP",
+    "m2": 260,
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 300
+      },
+      {
+        "montaje": "Escuela",
+        "capacidad": 140
+      },
+      {
+        "montaje": "Mesas Redondas",
+        "capacidad": 140
+      },
+      {
+        "montaje": "En U",
+        "capacidad": 60
+      }
+    ],
+    "precioRack": 800000,
+    "estado": "Activo"
+  },
+  {
+    "nombre": "Aquelarre (completo)",
+    "hotel": "HSCP",
+    "ubicacion": "HSCP",
+    "m2": 170,
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 180
+      },
+      {
+        "montaje": "Escuela",
+        "capacidad": 80
+      },
+      {
+        "montaje": "Mesas Redondas",
+        "capacidad": 96
+      },
+      {
+        "montaje": "En U",
+        "capacidad": 40
+      }
+    ],
+    "precioRack": 580000,
+    "estado": "Activo",
+    "notas": "Divisible: Plaza + Museo"
+  },
+  {
+    "nombre": "Aquelarre Plaza",
+    "hotel": "HSCP",
+    "ubicacion": "HSCP",
+    "m2": 90,
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 80
+      },
+      {
+        "montaje": "Escuela",
+        "capacidad": 36
+      },
+      {
+        "montaje": "Mesas Redondas",
+        "capacidad": 24
+      },
+      {
+        "montaje": "En U",
+        "capacidad": 18
+      }
+    ],
+    "precioRack": 360000,
+    "estado": "Activo"
+  },
+  {
+    "nombre": "Aquelarre Museo",
+    "hotel": "HSCP",
+    "ubicacion": "HSCP",
+    "m2": 80,
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 80
+      },
+      {
+        "montaje": "Escuela",
+        "capacidad": 36
+      },
+      {
+        "montaje": "Mesas Redondas",
+        "capacidad": 24
+      },
+      {
+        "montaje": "En U",
+        "capacidad": 18
+      }
+    ],
+    "precioRack": 360000,
+    "estado": "Activo"
+  },
+  {
+    "nombre": "Vichuquén (completo)",
+    "hotel": "HSCP",
+    "ubicacion": "HSCP",
+    "m2": 170,
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 180
+      },
+      {
+        "montaje": "Escuela",
+        "capacidad": 80
+      },
+      {
+        "montaje": "Mesas Redondas",
+        "capacidad": 96
+      },
+      {
+        "montaje": "En U",
+        "capacidad": 40
+      }
+    ],
+    "precioRack": 580000,
+    "estado": "Activo",
+    "notas": "Divisible: Plaza + Museo"
+  },
+  {
+    "nombre": "Vichuquén Plaza",
+    "hotel": "HSCP",
+    "ubicacion": "HSCP",
+    "m2": 90,
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 80
+      },
+      {
+        "montaje": "Escuela",
+        "capacidad": 36
+      },
+      {
+        "montaje": "Mesas Redondas",
+        "capacidad": 24
+      },
+      {
+        "montaje": "En U",
+        "capacidad": 18
+      }
+    ],
+    "precioRack": 360000,
+    "estado": "Activo"
+  },
+  {
+    "nombre": "Vichuquén Museo",
+    "hotel": "HSCP",
+    "ubicacion": "HSCP",
+    "m2": 80,
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 80
+      },
+      {
+        "montaje": "Escuela",
+        "capacidad": 36
+      },
+      {
+        "montaje": "Mesas Redondas",
+        "capacidad": 24
+      },
+      {
+        "montaje": "En U",
+        "capacidad": 18
+      }
+    ],
+    "precioRack": 360000,
+    "estado": "Activo"
+  },
+  {
+    "nombre": "Varietales",
+    "hotel": "HSCP",
+    "ubicacion": "HSCP",
+    "m2": 39,
+    "capacidades": [
+      {
+        "montaje": "Auditorio",
+        "capacidad": 24
+      },
+      {
+        "montaje": "Escuela",
+        "capacidad": 18
+      },
+      {
+        "montaje": "En U",
+        "capacidad": 16
+      }
+    ],
+    "precioRack": 250000,
+    "estado": "Activo",
+    "notas": "2do piso sobre restaurante. No afecta operación rest."
+  }
+]

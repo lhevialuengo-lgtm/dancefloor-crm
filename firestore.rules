@@ -1,0 +1,78 @@
+// Firestore Security Rules para dancefloor-crm
+//
+// FASE ACTUAL (MVP sin login):
+//   Las reglas por defecto de "modo prueba" están activas en Firebase.
+//   Permiten read/write a cualquiera durante 30 días desde la creación del proyecto.
+//   Esto es ACEPTABLE solo porque la app está en desarrollo local y el equipo TI lo sabe.
+//
+// FASE PRÓXIMA (cuando se active login):
+//   Reemplazar las reglas de modo prueba por estas.
+//   Pedir a TI que las suba con: firebase deploy --only firestore:rules
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helpers
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userRole() {
+      return get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.rol;
+    }
+
+    function isAdmin() {
+      return signedIn() && userRole() == 'Admin';
+    }
+
+    function isStaff() {
+      return signedIn() && userRole() in [
+        'Admin', 'Coordinadora', 'Ejecutiva', 'Tour & Travel', 'Operaciones', 'Gerencia'
+      ];
+    }
+
+    // Usuarios: solo Admin puede crear/modificar
+    match /usuarios/{userId} {
+      allow read: if isStaff();
+      allow write: if isAdmin();
+    }
+
+    // Catálogo de items: lectura para todo staff, escritura solo Admin
+    match /items_catalogo/{itemId} {
+      allow read: if isStaff();
+      allow write: if isAdmin();
+    }
+
+    // Salones: lectura para todo staff, escritura solo Admin
+    match /salones/{salonId} {
+      allow read: if isStaff();
+      allow write: if isAdmin();
+    }
+
+    // Clientes: lectura para todo staff, escritura según rol
+    match /clientes/{clienteId} {
+      allow read: if isStaff();
+      allow create: if signedIn() && userRole() in ['Admin', 'Coordinadora', 'Ejecutiva', 'Tour & Travel'];
+      allow update: if signedIn() && (
+        isAdmin() ||
+        userRole() in ['Coordinadora'] ||
+        // Ejecutiva solo puede editar sus propios clientes
+        (userRole() == 'Ejecutiva' && resource.data.ejecutivaId == request.auth.uid)
+      );
+      allow delete: if isAdmin();
+    }
+
+    // Oportunidades: misma lógica que clientes
+    match /oportunidades/{oppId} {
+      allow read: if isStaff();
+      allow create: if signedIn() && userRole() in ['Admin', 'Coordinadora', 'Ejecutiva', 'Tour & Travel'];
+      allow update: if signedIn() && (
+        isAdmin() ||
+        userRole() in ['Coordinadora'] ||
+        (userRole() == 'Ejecutiva' && resource.data.ejecutivaId == request.auth.uid)
+      );
+      allow delete: if isAdmin();
+    }
+  }
+}

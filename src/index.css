@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background-color: #f9fafb;
+  color: #111827;
+  margin: 0;
+}
+
+/* Inputs y selects consistentes */
+input, select, textarea {
+  @apply rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-brand-500 focus:ring-1 focus:ring-brand-500 focus:outline-none;
+}
+
+input:disabled, select:disabled, textarea:disabled {
+  @apply bg-gray-100 cursor-not-allowed;
+}
+
+label {
+  @apply block text-sm font-medium text-gray-700 mb-1;
+}
+
+button {
+  @apply transition-colors;
+}
