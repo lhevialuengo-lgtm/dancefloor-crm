@@ -64,6 +64,7 @@ export default function SalonesLista() {
         {mostrandoForm && (
           <SalonFormInline
             salon={editando}
+            todosLosSalones={salones}
             onGuardar={handleGuardar}
             onCancelar={() => { setMostrandoForm(false); setEditando(null); }}
           />
@@ -104,7 +105,14 @@ export default function SalonesLista() {
                   const precio = s.precioJornadaCompleta || s.precioRack || 0;
                   return (
                     <tr key={s.id}>
-                      <td className="px-4 py-3 font-medium text-gray-900">{s.nombre}</td>
+                      <td className="px-4 py-3 font-medium text-gray-900">
+                        {s.nombre}
+                        {s.esCombinable && (
+                          <span className="ml-2 text-xs text-purple-700 bg-purple-100 px-1.5 py-0.5 rounded">
+                            combinable
+                          </span>
+                        )}
+                      </td>
                       <td className="px-4 py-3 text-gray-600">{s.hotel}</td>
                       <td className="px-4 py-3 text-gray-600">{s.ubicacion}</td>
                       <td className="px-4 py-3 text-right text-gray-600">{s.m2 ? formatNumero(s.m2) : '-'}</td>
@@ -145,9 +153,10 @@ export default function SalonesLista() {
 // Formulario inline para crear/editar salón
 // ============================================================
 function SalonFormInline({
-  salon, onGuardar, onCancelar
+  salon, todosLosSalones, onGuardar, onCancelar
 }: {
   salon: Salon | null;
+  todosLosSalones: Salon[];
   onGuardar: (s: Omit<Salon, 'id'>, id?: string) => Promise<void>;
   onCancelar: () => void;
 }) {
@@ -161,7 +170,9 @@ function SalonFormInline({
     precioRack: salon?.precioRack || 0,
     estado: salon?.estado || 'Activo' as 'Activo' | 'Inactivo',
     notas: salon?.notas || '',
-    capacidades: salon?.capacidades || MONTAJES.map(m => ({ montaje: m, capacidad: 0 } as CapacidadMontaje))
+    capacidades: salon?.capacidades || MONTAJES.map(m => ({ montaje: m, capacidad: 0 } as CapacidadMontaje)),
+    esCombinable: salon?.esCombinable || false,
+    partesCombinadas: salon?.partesCombinadas || [] as string[]
   });
   const [guardando, setGuardando] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -190,6 +201,8 @@ function SalonFormInline({
       precioMediaJornada: form.hotel === 'HAC' ? form.precioMediaJornada || undefined : undefined,
       precioJornadaCompleta: form.hotel === 'HAC' ? form.precioJornadaCompleta || undefined : undefined,
       precioRack: form.hotel === 'HSCP' ? form.precioRack || undefined : undefined,
+      esCombinable: form.esCombinable,
+      partesCombinadas: form.esCombinable && form.partesCombinadas.length > 0 ? form.partesCombinadas : undefined,
       estado: form.estado,
       notas: form.notas.trim() || undefined
     };
@@ -274,12 +287,73 @@ function SalonFormInline({
           </div>
         </div>
 
+        <div className="border-t border-gray-200 pt-4">
+          <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+            <input
+              type="checkbox"
+              checked={form.esCombinable}
+              onChange={e => setForm({
+                ...form,
+                esCombinable: e.target.checked,
+                partesCombinadas: e.target.checked ? form.partesCombinadas : []
+              })}
+            />
+            Este salón es una combinación de varios salones
+          </label>
+          <p className="text-xs text-gray-500 mb-3">
+            Marca esto si este salón se forma uniendo otros (ej: "Mapuche A+B" combina "Mapuche A" y "Mapuche B").
+            Bloquear este salón también bloqueará automáticamente sus partes, y viceversa.
+          </p>
+
+          {form.esCombinable && (
+            <div className="bg-gray-50 rounded-md p-3">
+              <label className="block text-xs font-medium text-gray-600 mb-2">
+                Salones que componen esta combinación (selecciona 2 o más):
+              </label>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-1 max-h-48 overflow-y-auto">
+                {todosLosSalones
+                  .filter(s => s.id !== salon?.id && s.hotel === form.hotel && !s.esCombinable)
+                  .map(s => (
+                    <label key={s.id} className="flex items-center gap-2 text-sm py-1">
+                      <input
+                        type="checkbox"
+                        checked={form.partesCombinadas.includes(s.id!)}
+                        onChange={e => {
+                          if (e.target.checked) {
+                            setForm({
+                              ...form,
+                              partesCombinadas: [...form.partesCombinadas, s.id!]
+                            });
+                          } else {
+                            setForm({
+                              ...form,
+                              partesCombinadas: form.partesCombinadas.filter(id => id !== s.id)
+                            });
+                          }
+                        }}
+                      />
+                      <span className="text-gray-700">
+                        {s.nombre}
+                        {s.ubicacion && <span className="text-gray-400 text-xs"> · {s.ubicacion}</span>}
+                      </span>
+                    </label>
+                  ))}
+              </div>
+              {todosLosSalones.filter(s => s.id !== salon?.id && s.hotel === form.hotel && !s.esCombinable).length === 0 && (
+                <p className="text-xs text-gray-500">
+                  No hay otros salones individuales en {form.hotel} para combinar. Crea primero los salones base.
+                </p>
+              )}
+            </div>
+          )}
+        </div>
+
         <FormField label="Notas">
           <textarea value={form.notas} onChange={e => setForm({ ...form, notas: e.target.value })} className="w-full" rows={2} />
         </FormField>
 
         <div className="flex justify-end gap-2">
-          <Button variant="secondary" onClick={onCancelar}>
+          <Button type="button" variant="secondary" onClick={onCancelar}>
             <X className="w-4 h-4 mr-1.5" /> Cancelar
           </Button>
           <Button type="submit" disabled={guardando}>{guardando ? 'Guardando...' : 'Guardar'}</Button>

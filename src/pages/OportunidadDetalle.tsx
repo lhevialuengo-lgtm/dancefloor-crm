@@ -3,6 +3,9 @@ import { useNavigate, useParams, Link } from 'react-router-dom';
 import { PageHeader, Button, Card, Badge, LoadingState, LinkButton } from '../components/ui';
 import { obtenerOportunidad, eliminarOportunidad, actualizarOportunidad, crearOportunidad } from '../lib/oportunidades';
 import { obtenerCliente } from '../lib/clientes';
+import {
+  sincronizarAsignacionesOportunidad, eliminarAsignacionesOportunidad
+} from '../lib/asignaciones';
 import { formatCLP, formatFecha, diasEntre } from '../lib/format';
 import { colorEstado, ESTADOS_OPORTUNIDAD } from '../components/estados';
 import type { Oportunidad, Cliente, EstadoOportunidad } from '../types';
@@ -37,8 +40,10 @@ export default function OportunidadDetalle() {
 
   async function handleEliminar() {
     if (!id || !op) return;
-    if (!confirm(`¿Eliminar la oportunidad "${op.nombreEvento}"?`)) return;
+    if (!confirm(`¿Eliminar la oportunidad "${op.nombreEvento}"? Esto también liberará los salones asignados.`)) return;
     try {
+      // Primero liberar bloqueos de salones, después eliminar la oportunidad
+      await eliminarAsignacionesOportunidad(id);
       await eliminarOportunidad(id);
       navigate('/oportunidades');
     } catch (err) {
@@ -55,6 +60,30 @@ export default function OportunidadDetalle() {
         estado: nuevoEstado,
         probabilidad: PROBABILIDAD_POR_ESTADO[nuevoEstado]
       });
+
+      // Resincronizar asignaciones: el tipoBloqueo cambia con el estado
+      // Si pasa a Confirmado, se detectan conflictos con tentativos
+      if (op.asignacionesSalones && op.asignacionesSalones.length > 0) {
+        await sincronizarAsignacionesOportunidad(
+          id,
+          op.asignacionesSalones.map(a => ({
+            salonId: a.salonId,
+            salonNombre: a.salonNombre,
+            hotel: a.hotel,
+            fecha: a.fecha,
+            bloques: a.bloques
+          })),
+          {
+            oportunidadNombre: op.nombreEvento,
+            clienteId: op.clienteId,
+            clienteNombre: op.clienteNombre,
+            ejecutivaId: op.ejecutivaId,
+            ejecutivaNombre: op.ejecutivaNombre,
+            estadoOportunidad: nuevoEstado
+          }
+        );
+      }
+
       setOp(o => o ? { ...o, estado: nuevoEstado, probabilidad: PROBABILIDAD_POR_ESTADO[nuevoEstado] } : o);
     } catch (err) {
       console.error(err);
@@ -206,8 +235,25 @@ export default function OportunidadDetalle() {
                 </div>
               ) : null}
               <div className="md:col-span-2">
-                <dt className="text-gray-500">Salón asignado</dt>
-                <dd className="mt-1 text-gray-900">{op.salonNombre || '— Sin salón seleccionado —'}</dd>
+                <dt className="text-gray-500">
+                  Salones asignados ({op.asignacionesSalones?.length || 0})
+                </dt>
+                <dd className="mt-1">
+                  {op.asignacionesSalones && op.asignacionesSalones.length > 0 ? (
+                    <ul className="space-y-1">
+                      {op.asignacionesSalones.map(a => (
+                        <li key={a.id} className="text-sm text-gray-900">
+                          <span className="font-medium">{a.salonNombre}</span>
+                          <span className="text-gray-500"> · {formatFecha(a.fecha)} · {a.bloques.join(', ')}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : op.salonNombre ? (
+                    <span className="text-gray-900">{op.salonNombre} <span className="text-xs text-gray-400">(legacy)</span></span>
+                  ) : (
+                    <span className="text-gray-500">— Sin salones asignados —</span>
+                  )}
+                </dd>
               </div>
             </dl>
           </Card>

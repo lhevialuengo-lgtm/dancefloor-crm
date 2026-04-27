@@ -9,18 +9,21 @@ import { listarClientes, obtenerCliente } from '../lib/clientes';
 import { listarSalones } from '../lib/salones';
 import { listarItems } from '../lib/items';
 import { listarUsuarios } from '../lib/usuarios';
-import { formatCLP } from '../lib/format';
+import {
+  sincronizarAsignacionesOportunidad, verificarDisponibilidad
+} from '../lib/asignaciones';
+import { formatCLP, formatFecha } from '../lib/format';
 import { colorEstado, ESTADOS_OPORTUNIDAD } from '../components/estados';
 import type {
   Oportunidad, EstadoOportunidad, Hotel, TipoEvento,
   MotivoPerdida, Cliente, Salon, ItemCatalogo, Usuario, ItemOportunidad,
-  TipoCliente
+  TipoCliente, AsignacionPlaneada, BloqueHorario
 } from '../types';
 import {
   PROBABILIDAD_POR_ESTADO, TIPOS_EVENTO_EMPRESA, TIPOS_EVENTO_PERSONA,
-  TIPOS_CLIENTE_EMPRESA
+  TIPOS_CLIENTE_EMPRESA, BLOQUES_HORARIOS, BLOQUE_HORAS
 } from '../types';
-import { ArrowLeft, Save, Plus, Trash2 } from 'lucide-react';
+import { ArrowLeft, Save, Plus, Trash2, AlertTriangle, Calendar } from 'lucide-react';
 
 const MOTIVOS_PERDIDA: MotivoPerdida[] = [
   'Precio', 'Fecha no disponible', 'Competencia', 'Cancelación del cliente',
@@ -43,7 +46,7 @@ interface FormState {
   fechaFin: string;
   cantidadAsistentes: number;
   cantidadHabitaciones: number;
-  salonId: string;
+  asignacionesSalones: AsignacionPlaneada[];
   estado: EstadoOportunidad;
   probabilidad: number;
   items: ItemOportunidad[];
@@ -67,7 +70,7 @@ function estadoInicial(): FormState {
     fechaFin: hoy,
     cantidadAsistentes: 0,
     cantidadHabitaciones: 0,
-    salonId: '',
+    asignacionesSalones: [],
     estado: 'Prospecto',
     probabilidad: PROBABILIDAD_POR_ESTADO['Prospecto'],
     items: []
@@ -150,7 +153,20 @@ export default function OportunidadForm() {
               fechaFin: op.fechaFin,
               cantidadAsistentes: op.cantidadAsistentes,
               cantidadHabitaciones: op.cantidadHabitaciones || 0,
-              salonId: op.salonId || '',
+              asignacionesSalones: op.asignacionesSalones || (
+                // Migración legacy: si la oportunidad tenía salonId pero no asignaciones,
+                // creamos una asignación por defecto en bloque Mañana de la fecha de inicio
+                op.salonId && op.salonNombre
+                  ? [{
+                      id: `legacy-${op.salonId}`,
+                      salonId: op.salonId,
+                      salonNombre: op.salonNombre,
+                      hotel: op.hotel,
+                      fecha: op.fechaInicio,
+                      bloques: ['Mañana']
+                    }]
+                  : []
+              ),
               estado: op.estado,
               probabilidad: op.probabilidad,
               items: op.items || [],
@@ -283,7 +299,6 @@ export default function OportunidadForm() {
 
     const cliente = clientes.find(c => c.id === form.clienteId);
     const ejecutiva = usuarios.find(u => u.id === form.ejecutivaId);
-    const salon = salones.find(s => s.id === form.salonId);
     const agencia = clientes.find(c => c.id === form.agenciaId);
 
     const payload: Omit<Oportunidad, 'id' | 'creadoEn' | 'modificadoEn'> = {
@@ -308,8 +323,10 @@ export default function OportunidadForm() {
       fechaFin: form.fechaFin,
       cantidadAsistentes: form.cantidadAsistentes,
       cantidadHabitaciones: form.cantidadHabitaciones || undefined,
-      salonId: form.salonId || undefined,
-      salonNombre: salon?.nombre,
+      asignacionesSalones: form.asignacionesSalones.length > 0 ? form.asignacionesSalones : undefined,
+      // Mantener compatibilidad legacy con salonId/salonNombre apuntando a la primera asignación
+      salonId: form.asignacionesSalones[0]?.salonId,
+      salonNombre: form.asignacionesSalones[0]?.salonNombre,
       estado: form.estado,
       probabilidad: form.probabilidad,
       montoValorizado: montoTotal,
@@ -321,13 +338,35 @@ export default function OportunidadForm() {
 
     setGuardando(true);
     try {
+      let oportunidadId: string;
       if (editando && id) {
         await actualizarOportunidad(id, payload);
-        navigate(`/oportunidades/${id}`);
+        oportunidadId = id;
       } else {
-        const nuevoId = await crearOportunidad(payload);
-        navigate(`/oportunidades/${nuevoId}`);
+        oportunidadId = await crearOportunidad(payload);
       }
+
+      // Sincronizar asignaciones de salones (SMS)
+      await sincronizarAsignacionesOportunidad(
+        oportunidadId,
+        form.asignacionesSalones.map(a => ({
+          salonId: a.salonId,
+          salonNombre: a.salonNombre,
+          hotel: a.hotel,
+          fecha: a.fecha,
+          bloques: a.bloques
+        })),
+        {
+          oportunidadNombre: form.nombreEvento.trim(),
+          clienteId: form.clienteId,
+          clienteNombre: cliente?.nombre,
+          ejecutivaId: form.ejecutivaId,
+          ejecutivaNombre: ejecutiva?.nombreCompleto,
+          estadoOportunidad: form.estado
+        }
+      );
+
+      navigate(`/oportunidades/${oportunidadId}`);
     } catch (err: any) {
       console.error('Error al guardar oportunidad:', err);
       setError(err.message || 'Error al guardar la oportunidad. Revisa la consola (F12).');
@@ -436,7 +475,7 @@ export default function OportunidadForm() {
             <FormField label="Hotel" required>
               <select
                 value={form.hotel}
-                onChange={e => setForm({ ...form, hotel: e.target.value as Hotel, salonId: '' })}
+                onChange={e => setForm({ ...form, hotel: e.target.value as Hotel, asignacionesSalones: [] })}
                 className="w-full"
               >
                 <option value="HAC">HAC (Santiago)</option>
@@ -504,23 +543,16 @@ export default function OportunidadForm() {
                 </label>
               </FormField>
             )}
-
-            <FormField label="Salón (selector simple MVP)" className="md:col-span-2">
-              <select
-                value={form.salonId}
-                onChange={e => setForm({ ...form, salonId: e.target.value })}
-                className="w-full"
-              >
-                <option value="">-- Sin salón asignado --</option>
-                {salonesDisponibles.map(s => (
-                  <option key={s.id} value={s.id}>
-                    {s.nombre} {s.m2 ? `(${s.m2} m²)` : ''} — {s.ubicacion}
-                  </option>
-                ))}
-              </select>
-            </FormField>
           </div>
         </Card>
+
+        {/* Asignaciones de salones (SMS) */}
+        <AsignacionesSalonesEditor
+          asignaciones={form.asignacionesSalones}
+          salonesDisponibles={salonesDisponibles}
+          oportunidadId={id}
+          onChange={(nuevas) => setForm({ ...form, asignacionesSalones: nuevas })}
+        />
 
         <Card title="Estado del pipeline">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -697,5 +729,268 @@ export default function OportunidadForm() {
         </div>
       </form>
     </>
+  );
+}
+
+// ============================================================
+// AsignacionesSalonesEditor — componente del SMS dentro del form
+// ============================================================
+interface AsignacionesEditorProps {
+  asignaciones: AsignacionPlaneada[];
+  salonesDisponibles: Salon[];
+  oportunidadId?: string; // para excluir asignaciones propias al validar
+  onChange: (nuevas: AsignacionPlaneada[]) => void;
+}
+
+interface ConflictoVisible {
+  asignacionId: string;
+  conflictosFirmes: Array<{ oportunidadNombre?: string; salonNombre?: string }>;
+  conflictosTentativos: Array<{ oportunidadNombre?: string; salonNombre?: string }>;
+}
+
+function AsignacionesSalonesEditor({
+  asignaciones, salonesDisponibles, oportunidadId, onChange
+}: AsignacionesEditorProps) {
+  // Estado para el form de "agregar nueva asignación"
+  const hoy = new Date().toISOString().split('T')[0];
+  const [nuevaSalonId, setNuevaSalonId] = useState('');
+  const [nuevaFecha, setNuevaFecha] = useState(hoy);
+  const [nuevosBloques, setNuevosBloques] = useState<BloqueHorario[]>(['Mañana']);
+  const [validando, setValidando] = useState(false);
+  const [errorAgregar, setErrorAgregar] = useState<string | null>(null);
+  const [conflictos, setConflictos] = useState<ConflictoVisible[]>([]);
+
+  // Cuando cambian las asignaciones, revalidar conflictos
+  useEffect(() => {
+    let cancelado = false;
+    (async () => {
+      const nuevosConflictos: ConflictoVisible[] = [];
+      for (const a of asignaciones) {
+        try {
+          const result = await verificarDisponibilidad(
+            a.salonId, a.fecha, a.bloques, oportunidadId
+          );
+          if (cancelado) return;
+          if (result.conflictosFirmes.length || result.conflictosTentativos.length) {
+            nuevosConflictos.push({
+              asignacionId: a.id,
+              conflictosFirmes: result.conflictosFirmes.map(c => ({
+                oportunidadNombre: c.oportunidadNombre,
+                salonNombre: c.salonNombre
+              })),
+              conflictosTentativos: result.conflictosTentativos.map(c => ({
+                oportunidadNombre: c.oportunidadNombre,
+                salonNombre: c.salonNombre
+              }))
+            });
+          }
+        } catch (err) {
+          console.error('Error verificando disponibilidad:', err);
+        }
+      }
+      if (!cancelado) setConflictos(nuevosConflictos);
+    })();
+    return () => { cancelado = true; };
+  }, [asignaciones, oportunidadId]);
+
+  function toggleBloqueNuevo(b: BloqueHorario) {
+    setNuevosBloques(prev =>
+      prev.includes(b) ? prev.filter(x => x !== b) : [...prev, b]
+    );
+  }
+
+  async function handleAgregar() {
+    setErrorAgregar(null);
+    if (!nuevaSalonId) { setErrorAgregar('Selecciona un salón.'); return; }
+    if (nuevosBloques.length === 0) { setErrorAgregar('Selecciona al menos un bloque horario.'); return; }
+
+    const salon = salonesDisponibles.find(s => s.id === nuevaSalonId);
+    if (!salon) { setErrorAgregar('Salón no encontrado.'); return; }
+
+    // Validar conflicto firme
+    setValidando(true);
+    try {
+      const result = await verificarDisponibilidad(
+        nuevaSalonId, nuevaFecha, nuevosBloques, oportunidadId
+      );
+
+      if (result.conflictosFirmes.length > 0) {
+        const nombres = result.conflictosFirmes
+          .map(c => c.oportunidadNombre || 'oportunidad sin nombre')
+          .filter((v, i, a) => a.indexOf(v) === i)
+          .join(', ');
+        setErrorAgregar(
+          `No puedes asignar este salón: hay bloqueo firme por la oportunidad "${nombres}". Elige otro salón, fecha o bloque.`
+        );
+        return;
+      }
+
+      const nueva: AsignacionPlaneada = {
+        id: `loc-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        salonId: nuevaSalonId,
+        salonNombre: salon.nombre,
+        hotel: salon.hotel,
+        fecha: nuevaFecha,
+        bloques: [...nuevosBloques]
+      };
+      onChange([...asignaciones, nueva]);
+
+      // Reset
+      setNuevaSalonId('');
+      setNuevosBloques(['Mañana']);
+    } catch (err: any) {
+      console.error(err);
+      setErrorAgregar('Error al validar disponibilidad. Revisa la consola.');
+    } finally {
+      setValidando(false);
+    }
+  }
+
+  function handleEliminar(id: string) {
+    onChange(asignaciones.filter(a => a.id !== id));
+  }
+
+  return (
+    <Card title={`Asignaciones de salones (${asignaciones.length})`}>
+      <p className="text-xs text-gray-500 mb-4">
+        Cada asignación reserva un salón en una fecha específica con uno o más bloques horarios
+        (Mañana 08-13, Tarde 14-19, Noche 19-02). Los bloqueos se aplican automáticamente
+        según el estado de la oportunidad: Cotizado/Negociación = tentativo, Confirmado = firme.
+      </p>
+
+      {/* Form de agregar */}
+      <div className="bg-gray-50 rounded-md p-4 space-y-3 mb-4">
+        <div className="text-xs font-semibold text-gray-700 uppercase tracking-wider">
+          Agregar nueva asignación
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <FormField label="Salón">
+            <select
+              value={nuevaSalonId}
+              onChange={e => setNuevaSalonId(e.target.value)}
+              className="w-full"
+            >
+              <option value="">-- Seleccionar salón --</option>
+              {salonesDisponibles.map(s => (
+                <option key={s.id} value={s.id}>
+                  {s.nombre} {s.esCombinable ? '(combinable)' : ''} {s.m2 ? `· ${s.m2} m²` : ''}
+                </option>
+              ))}
+            </select>
+          </FormField>
+          <FormField label="Fecha">
+            <input
+              type="date"
+              value={nuevaFecha}
+              onChange={e => setNuevaFecha(e.target.value)}
+              className="w-full"
+            />
+          </FormField>
+          <FormField label="Bloques horarios">
+            <div className="flex gap-2 flex-wrap pt-1">
+              {BLOQUES_HORARIOS.map(b => (
+                <label key={b} className="flex items-center gap-1.5 text-sm cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={nuevosBloques.includes(b)}
+                    onChange={() => toggleBloqueNuevo(b)}
+                  />
+                  <span>{b}</span>
+                  <span className="text-xs text-gray-400">
+                    ({BLOQUE_HORAS[b].inicio}-{BLOQUE_HORAS[b].fin})
+                  </span>
+                </label>
+              ))}
+            </div>
+          </FormField>
+        </div>
+
+        {errorAgregar && (
+          <div className="bg-red-50 border border-red-200 rounded-md p-2 text-sm text-red-700 flex items-start gap-2">
+            <AlertTriangle className="w-4 h-4 flex-shrink-0 mt-0.5" />
+            <span>{errorAgregar}</span>
+          </div>
+        )}
+
+        <div className="flex justify-end">
+          <Button
+            type="button"
+            variant="secondary"
+            onClick={handleAgregar}
+            disabled={validando}
+          >
+            <Plus className="w-4 h-4 mr-1.5" />
+            {validando ? 'Validando...' : 'Agregar asignación'}
+          </Button>
+        </div>
+      </div>
+
+      {/* Lista de asignaciones */}
+      {asignaciones.length === 0 ? (
+        <p className="text-sm text-gray-500 text-center py-4">
+          No has agregado salones aún. Sin asignaciones, la oportunidad no bloquea espacios.
+        </p>
+      ) : (
+        <div className="space-y-2">
+          {asignaciones.map(a => {
+            const conflicto = conflictos.find(c => c.asignacionId === a.id);
+            return (
+              <div
+                key={a.id}
+                className={`border rounded-md p-3 flex items-start justify-between gap-3 ${
+                  conflicto?.conflictosFirmes.length
+                    ? 'border-red-300 bg-red-50'
+                    : conflicto?.conflictosTentativos.length
+                      ? 'border-yellow-300 bg-yellow-50'
+                      : 'border-gray-200 bg-white'
+                }`}
+              >
+                <div className="flex items-start gap-3 flex-1 min-w-0">
+                  <Calendar className="w-4 h-4 text-gray-400 mt-0.5 flex-shrink-0" />
+                  <div className="flex-1 min-w-0">
+                    <div className="font-medium text-gray-900">{a.salonNombre}</div>
+                    <div className="text-sm text-gray-600">
+                      {formatFecha(a.fecha)} · {a.bloques.join(', ')}
+                    </div>
+                    {conflicto?.conflictosFirmes.length ? (
+                      <div className="mt-1 text-xs text-red-700 flex items-start gap-1">
+                        <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" />
+                        <span>
+                          Conflicto firme con: {
+                            conflicto.conflictosFirmes
+                              .map(c => c.oportunidadNombre || 'oportunidad')
+                              .join(', ')
+                          }
+                        </span>
+                      </div>
+                    ) : null}
+                    {conflicto?.conflictosTentativos.length ? (
+                      <div className="mt-1 text-xs text-yellow-800 flex items-start gap-1">
+                        <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" />
+                        <span>
+                          Conflicto tentativo con: {
+                            conflicto.conflictosTentativos
+                              .map(c => c.oportunidadNombre || 'oportunidad')
+                              .join(', ')
+                          }
+                        </span>
+                      </div>
+                    ) : null}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleEliminar(a.id)}
+                  className="text-red-600 hover:text-red-800 flex-shrink-0"
+                  title="Eliminar asignación"
+                >
+                  <Trash2 className="w-4 h-4" />
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </Card>
   );
 }
